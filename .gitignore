@@ -1,0 +1,11 @@
+.env
+gcp-key.json
+data/
+__pycache__/
+*.pyc
+target/
+dbt_orders/logs/
+dbt_orders/target/
+.dbt/logs/
+logs/
+.DS_Store

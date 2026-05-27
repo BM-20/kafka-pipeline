@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: kafka_orders
+    database: kafka-pipeline-496914
+    schema: kafka_orders
+    tables:
+      - name: orders
+        description: Raw orders streamed from Kafka via GCS

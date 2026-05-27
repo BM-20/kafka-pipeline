@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_stocks
+    description: Cleaned and validated stock trades from the Kafka stream
+    columns:
+      - name: trade_id
+        description: Unique trade identifier
+        tests:
+          - not_null
+      - name: symbol
+        description: Stock symbol being traded
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                  values: ['AAPL', 'GOOGL', 'MSFT', 'AMZN', 'TSLA', 'META', 'NVDA', 'AMD']
+      - name: exchange
+        description: Exchange where the trade was executed
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                  values: ['NYSE', 'NASDAQ', 'LSE', 'EURONEXT']
+      - name: price
+        description: Stock price at time of trade — must be positive
+        tests:
+          - not_null
+      - name: quantity
+        description: Number of shares traded (1-100)
+        tests:
+          - not_null
+      - name: action
+        description: Whether the trade was a buy or sell
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                  values: ['buy', 'sell']
+      - name: trader_type
+        description: Type of trader executing the order
+        tests:
+          - accepted_values:
+              arguments:
+                  values: ['algo_trader', 'retail_investor', 'hedge_fund', 'market_maker']
+      - name: volume
+        description: Total trading volume for the symbol
+        tests:
+          - not_null
+      - name: change_pct
+        description: Percentage change in stock price
+        tests:
+          - not_null
+      - name: timestamp
+        description: Time the trade was executed
+        tests:
+          - not_null
+      - name: trade_value
+        description: Total value of the trade (price x quantity)
+        tests:
+          - not_null

@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: volume_by_symbol
+    description: Trading volume, average price and buy/sell breakdown by stock symbol
+    columns:
+      - name: symbol
+        description: Stock symbol
+        tests:
+          - not_null
+          - unique
+      - name: total_trades
+        description: Total number of trades for this symbol
+        tests:
+          - not_null
+      - name: total_volume
+        description: Total trade value (price x quantity) for this symbol
+        tests:
+          - not_null
+      - name: avg_price
+        description: Average stock price across all trades
+      - name: sell_trades
+        description: Number of sell trades
+      - name: buy_trades
+        description: Number of buy trades
+      - name: sell_rate_pct
+        description: Percentage of trades that were sells
+
+  - name: trades_by_exchange
+    description: Trade volume and activity breakdown by exchange
+    columns:
+      - name: exchange
+        description: Exchange name
+        tests:
+          - not_null
+          - unique
+      - name: total_trades
+        description: Total trades executed on this exchange
+      - name: total_volume
+        description: Total trade value on this exchange
+      - name: avg_trade_value
+        description: Average value per trade on this exchange
+      - name: sell_trades
+        description: Number of sell trades on this exchange
+      - name: buy_trades
+        description: Number of buy trades on this exchange
+
+  - name: dlq_summary
+    description: Pipeline health summary — total trades, buys, sells, volume and average price
+    columns:
+      - name: total_trades
+        description: Total valid trades processed
+        tests:
+          - not_null
+      - name: total_sells
+        description: Total sell trades
+      - name: total_buys
+        description: Total buy trades
+      - name: total_volume
+        description: Total trade value across all trades
+      - name: avg_price
+        description: Average stock price across all trades
